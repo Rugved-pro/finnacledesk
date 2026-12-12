@@ -37,9 +37,9 @@ For each question, write two or three sentences in your own words, with one real
 
 1.
 2.
-3.
-4.
-5.
+3. 
+4. Module 1 ans: Module 1 ans: Three tries with a growing wait. Then an apology
+5. Modul 1 ans: Only user prompts goes to the models while the keys safely remain in .env file
 6.
-7.
-8.
+7. Module 1 ans: The answer costs from 60 tokens to 80 tokens , depending on the questions and normally takes about 0.5 to 1.5 seconds and upto 3s in case of API call failure.
+8.Module 1 : I established connection between the interface and the gemini model via api . Made the chatbot functional and added fallback mechanism in case of connection timeout. 
