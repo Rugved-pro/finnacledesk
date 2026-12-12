@@ -49,4 +49,47 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    # Step 1 — record start time before any network activity
+    start = time.time()
+
+    # Step 2 — inner function: one attempt at calling Gemini
+    def _call():
+        client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+        return client.models.generate_content(
+            model=MODEL_NAME,
+            contents=message_text,
+            config=types.GenerateContentConfig(system_instruction=system_instruction),
+        )
+
+    # Steps 3 & 4 — retry up to 3 attempts total; on total failure raise GeminiAPIError
+    # Tenacity is applied here inside the body, not as a decorator on call_gemini,
+    # so @traceable stays the outermost wrapper and LangSmith records all retries.
+    try:
+        response = retry(
+            stop=stop_after_attempt(3),
+            wait=wait_exponential(multiplier=1, min=1, max=4),
+            reraise=False,
+        )(_call)()
+    except Exception:
+        raise GeminiAPIError("Gemini did not respond after 3 attempts.")
+
+    # Step 5 — reply text ("" if the response has no text)
+    reply = response.text or ""
+
+    # Step 6 — real token counts, read directly from the response; never estimated
+    input_tokens  = response.usage_metadata.prompt_token_count
+    output_tokens = response.usage_metadata.candidates_token_count
+    total_tokens  = response.usage_metadata.total_token_count
+
+    # Step 7 — total wall-clock duration including any retry waits
+    duration = time.time() - start
+
+    return {
+        "reply": reply,
+        "usage_metadata": {
+            "input_tokens":  input_tokens,
+            "output_tokens": output_tokens,
+            "total_tokens":  total_tokens,
+        },
+        "duration": duration,
+    }
