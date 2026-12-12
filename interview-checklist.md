@@ -35,7 +35,7 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. Module 1 : The architecture consists of seperate part and allows the program to be modular and to be unit tested efficiently. The architecture consists of the frontend, the server side backend , the agent via api .
 2.
 3. 
 4. Module 1 ans: Module 1 ans: Three tries with a growing wait. Then an apology
