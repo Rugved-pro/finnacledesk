@@ -1,6 +1,6 @@
 # Guide state: Module 3a
 
-**Current stage:** Finish (preparing commit)
+**Current stage:** Complete
 
 ## Stages completed
 - Start
@@ -8,6 +8,7 @@
 - Execution plan
 - Code generation plan
 - Code and test run
+- Finish
 
 ## Next stage
-Module complete
+Module 3a complete. Ready for Module 3b.
