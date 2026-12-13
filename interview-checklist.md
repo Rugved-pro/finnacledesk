@@ -43,18 +43,23 @@ For each question, write two or three sentences in your own words, with one real
 
 3. Module 3a: The agent does not take the ID from the chat and use it as the user's id for permissions.
   Module 3b : The agent is not allowed to make more than API calls after 4 failures. We do this by adding the condition in the condition node which redirects to output incase the max limit is reached. It also does not allow the user to see the claims of another user . 
+  Module 4: It is not allowed to make duplicate entries of receipts and does not read anything other than the bill items. 
+  This is enforced via Guardrails and duplicate checking mechanism.
 
 4. Module 1 ans: Module 1 ans: Three tries with a growing wait. Then an apology
-5. Modul 1 ans: Only user prompts goes to the models while the keys safely remain in .env file
+5. Module 1 ans: Only user prompts goes to the models while the keys safely remain in .env file
    Module 3a: Only tools and tool description goes to the MCP
 
 6.Module 2: It uses cosine similiarity to find rules close to the question rather than exact wording. It depends on meanings using embeddings. 
 Module 3b: We use TypedDict in LangGraph to take input of States and maintain the context info.
+Module 4: A pattern match algorithm along with a decision table is used for duplicate checking.
 
 7. Module 1 ans: The answer costs from 60 tokens to 80 tokens , depending on the questions and normally takes about 0.5 to 1.5 seconds and upto 3s in case of API call failure.
 Module 3a : There is mo specific limit, it depends on number of tools called.
+Module 4: One answer costs more than 1000 tokens upto 1.7s 
 
 8.Module 1 : I established connection between the interface and the gemini model via api . Made the chatbot functional and added fallback mechanism in case of connection timeout. 
 Module 2: I used RAG to empower the Chatbot with a handbook of company policies allowing the bot to answer with accurate information
 Module 3a: We built MCP server to facilitate our agent to use tools.
 Module 3b: We implemented a workflow using LangGraph keeping track of states, no of steps, token consumtion and using decision node to decide whether to conitnue or not with the calls , based on the number of calls done. 
+Module 4: We implemented a OCR and a duplicate checking algorithm to take input as images and make cliams , while checking for duplicates.
