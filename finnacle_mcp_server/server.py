@@ -5,8 +5,10 @@ the tool's name, its description (the docstring) and its inputs (the parameters)
 so write the description for the model: what the tool returns, and in what format.
 """
 
+import csv
 import json
 import logging
+from pathlib import Path
 from typing import Annotated
 
 from dotenv import load_dotenv
@@ -52,3 +54,53 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+
+class GetMyExpenseClaimsInput(BaseModel):
+    """The checked input of get_my_expense_claims. No fields: the tool takes no input."""
+    pass
+
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+
+    This tool takes no input. The employee is determined from the system context, not from the AI model.
+
+    Returns: a JSON array of expense claim objects, sorted by expense date (newest first).
+    Each claim has these fields:
+    - claim_id: string, the unique claim identifier (e.g. "EXP-0033")
+    - employee_id: string, the employee who made the claim (e.g. "E017")
+    - expense_date: string in YYYY-MM-DD format, when the expense occurred
+    - vendor: string, where the expense was made
+    - category: string, the expense type (e.g. "meal", "local_conveyance", "client_entertainment")
+    - amount: number, the amount in rupees (e.g. 4200)
+    - status: string, the claim status (e.g. "pending", "approved")
+    - decided_by: string, who approved it (may be empty for pending claims)
+    - submitted_on: string in YYYY-MM-DD format, when the claim was submitted
+
+    Example: [{"claim_id": "EXP-0033", "employee_id": "E017", "expense_date": "2026-12-07", ...}]
+    """
+    asker = asker_id_from(ctx)
+    logger.info("get_my_expense_claims called by %s", asker)
+    
+    if asker is None:
+        raise ValueError("No asker_id provided in request metadata")
+    
+    # Read all claims from CSV
+    csv_path = Path(__file__).parent.parent / "data" / "expense_claims.csv"
+    with open(csv_path, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        all_claims = list(reader)
+    
+    # Filter to only the asker's claims
+    my_claims = [claim for claim in all_claims if claim["employee_id"] == asker]
+    
+    # Sort by expense_date descending (newest first)
+    my_claims.sort(key=lambda c: c["expense_date"], reverse=True)
+    
+    # Convert amount to integer
+    for claim in my_claims:
+        claim["amount"] = int(claim["amount"])
+    
+    return json.dumps(my_claims, ensure_ascii=False)
