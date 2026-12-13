@@ -36,11 +36,20 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. Module 1 : The architecture consists of seperate part and allows the program to be modular and to be unit tested efficiently. The architecture consists of the frontend, the server side backend , the agent via api .
+  Module 3a : We set up the MCP server for our agent to call
+
 2. Module 2: While answering , the AI cites the rule it is refering to which can be check there itself. It is also safe guarded against made up ids 
-3. 
+
+3. Module 3a: The agent does not take the ID from the chat and use it as the user's id for permissions.
+
 4. Module 1 ans: Module 1 ans: Three tries with a growing wait. Then an apology
 5. Modul 1 ans: Only user prompts goes to the models while the keys safely remain in .env file
+   Module 3a: Only tools and tool description goes to the MCP
+
 6.Module 2: It uses cosine similiarity to find rules close to the question rather than exact wording. It depends on meanings using embeddings. 
 7. Module 1 ans: The answer costs from 60 tokens to 80 tokens , depending on the questions and normally takes about 0.5 to 1.5 seconds and upto 3s in case of API call failure.
+Module 3a : There is mo specific limit, it depends on number of tools called.
+
 8.Module 1 : I established connection between the interface and the gemini model via api . Made the chatbot functional and added fallback mechanism in case of connection timeout. 
   Module 2: I used RAG to empower the Chatbot with a handbook of company policies allowing the bot to answer with accurate information
+  Module 3a: We built MCP server to facilitate our agent to use tools.
