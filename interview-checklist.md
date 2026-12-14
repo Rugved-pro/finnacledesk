@@ -38,8 +38,9 @@ For each question, write two or three sentences in your own words, with one real
 1. Module 1 : The architecture consists of seperate part and allows the program to be modular and to be unit tested efficiently. The architecture consists of the frontend, the server side backend , the agent via api .
   Module 3a : We set up the MCP server for our agent to call
   Module 3b: The architecture is chatbot - langGraph -> MCP-> tool -> Output. Langgraph workflow decides whether the tool will be called and the tool is called via MCP.
-
+  Module 6: We added evals in this module to test scenarios.
 2. Module 2: While answering , the AI cites the rule it is refering to which can be check there itself. It is also safe guarded against made up ids 
+  Module 6: To test for correctness we use evals and scenarios. The ideal answers are given to verified against. We also use recordings.
 
 3. Module 3a: The agent does not take the ID from the chat and use it as the user's id for permissions.
   Module 3b : The agent is not allowed to make more than API calls after 4 failures. We do this by adding the condition in the condition node which redirects to output incase the max limit is reached. It also does not allow the user to see the claims of another user . 
@@ -59,10 +60,12 @@ Module 5: A state machine is used to build the claim's life with waiting, approv
 7. Module 1 ans: The answer costs from 60 tokens to 80 tokens , depending on the questions and normally takes about 0.5 to 1.5 seconds and upto 3s in case of API call failure.
 Module 3a : There is mo specific limit, it depends on number of tools called.
 Module 4: One answer costs more than 1000 tokens upto 1.7s 
+Module 6:The answers cost approx 8 seconds for question answering, with a range of 4-17 seconds. I takes about 7200 tokens combined for 5 answers
 
-8.Module 1 : I established connection between the interface and the gemini model via api . Made the chatbot functional and added fallback mechanism in case of connection timeout. 
+8. Module 1 : I established connection between the interface and the gemini model via api . Made the chatbot functional and added fallback mechanism in case of connection timeout. 
 Module 2: I used RAG to empower the Chatbot with a handbook of company policies allowing the bot to answer with accurate information
 Module 3a: We built MCP server to facilitate our agent to use tools.
 Module 3b: We implemented a workflow using LangGraph keeping track of states, no of steps, token consumtion and using decision node to decide whether to conitnue or not with the calls , based on the number of calls done. 
 Module 4: We implemented a OCR and a duplicate checking algorithm to take input as images and make cliams , while checking for duplicates.
 Module 5: We used HMAC to sign and validae approved links and record manager decisions with first click wins logic .
+Module 6: we added evals with scenarios for comprehensive scenario based testing of the AI model
