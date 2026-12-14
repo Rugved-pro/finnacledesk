@@ -45,6 +45,7 @@ For each question, write two or three sentences in your own words, with one real
   Module 3b : The agent is not allowed to make more than API calls after 4 failures. We do this by adding the condition in the condition node which redirects to output incase the max limit is reached. It also does not allow the user to see the claims of another user . 
   Module 4: It is not allowed to make duplicate entries of receipts and does not read anything other than the bill items. 
   This is enforced via Guardrails and duplicate checking mechanism.
+  Module 5:The agent is not allowed to approve any calims of the employers beyond the limits . A claim request is sent to the Manager which then decides whether to approve or reject. This is done by setting limits.
 
 4. Module 1 ans: Module 1 ans: Three tries with a growing wait. Then an apology
 5. Module 1 ans: Only user prompts goes to the models while the keys safely remain in .env file
@@ -53,6 +54,7 @@ For each question, write two or three sentences in your own words, with one real
 6.Module 2: It uses cosine similiarity to find rules close to the question rather than exact wording. It depends on meanings using embeddings. 
 Module 3b: We use TypedDict in LangGraph to take input of States and maintain the context info.
 Module 4: A pattern match algorithm along with a decision table is used for duplicate checking.
+Module 5: A state machine is used to build the claim's life with waiting, approval or rejection. Hashing is used to prevent the alteration of links
 
 7. Module 1 ans: The answer costs from 60 tokens to 80 tokens , depending on the questions and normally takes about 0.5 to 1.5 seconds and upto 3s in case of API call failure.
 Module 3a : There is mo specific limit, it depends on number of tools called.
@@ -63,3 +65,4 @@ Module 2: I used RAG to empower the Chatbot with a handbook of company policies 
 Module 3a: We built MCP server to facilitate our agent to use tools.
 Module 3b: We implemented a workflow using LangGraph keeping track of states, no of steps, token consumtion and using decision node to decide whether to conitnue or not with the calls , based on the number of calls done. 
 Module 4: We implemented a OCR and a duplicate checking algorithm to take input as images and make cliams , while checking for duplicates.
+Module 5: We used HMAC to sign and validae approved links and record manager decisions with first click wins logic .
